@@ -1,0 +1,16 @@
+{
+  "name": "pcbullion",
+  "version": "1.0.0",
+  "description": "PC BULLION (www.pcbullion.in) — Independent Live 24K GST-Inclusive Gold Price Application sourced exclusively from kdbullion.in",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node src/test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": ["pcbullion", "gold", "24k", "bullion", "kdbullion", "gst-inclusive"],
+  "license": "UNLICENSED"
+}

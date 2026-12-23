@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC BULLION — Live 24K GST-Inclusive Gold Price | pcbullion.in</title>
+  <meta name="description" content="PC BULLION (www.pcbullion.in) displays the live 24-karat GST-inclusive gold price per 10 grams and per gram, sourced exclusively from KDBullion.in with transparent markup." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0d10'/%3E%3Cpolygon points='7,22 10,12 22,12 25,22' fill='%23d4af37'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" id="brand-home-link">
+        <span class="brand-mark">PC BULLION</span>
+        <span class="brand-domain">www.pcbullion.in</span>
+      </a>
+      <nav class="header-nav">
+        <span id="status-badge" class="status-badge stale">STALE</span>
+        <a href="/admin" class="nav-link" id="admin-nav-link">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="stale-banner" class="stale-banner" hidden>
+        <span id="stale-message">KDBullion.in is currently unavailable. Retaining last verified rate if available.</span>
+        <span id="stale-last-updated" class="tabular"></span>
+      </div>
+
+      <section class="hero-head">
+        <h1>24K Gold Price (GST Inclusive)</h1>
+        <p class="hero-subtitle">
+          Single-source rate acquired exclusively from
+          <strong style="color: var(--text);">kdbullion.in</strong> with a transparent additional markup.
+          Never double-taxed.
+        </p>
+      </section>
+
+      <section class="rate-grid" aria-label="Live 24K Gold Prices">
+        <article class="rate-card primary" id="card-10g">
+          <div class="rate-label">24K Gold · Per 10 Grams (Incl. GST)</div>
+          <div class="rate-value tabular" id="price-10g">—</div>
+          <div class="rate-meta">
+            <span>Purity: <strong>999 / 24K</strong></span>
+            <span>GST: <strong id="gst-status">Pending verification</strong></span>
+            <span id="source-mode-tag"></span>
+          </div>
+        </article>
+
+        <article class="rate-card secondary" id="card-1g">
+          <div class="rate-label">24K Gold · Per 1 Gram (Incl. GST)</div>
+          <div class="rate-value tabular" id="price-1g">—</div>
+          <div class="rate-meta">
+            <span>Computed via exact decimal arithmetic (÷ 10)</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="info-grid">
+        <article class="panel">
+          <h2 class="panel-title">Price Calculation Breakdown (per 10g)</h2>
+          <div class="breakdown-row">
+            <span>KDBullion.in 24K Price (Incl. GST)</span>
+            <span class="tabular" id="bd-source">—</span>
+          </div>
+          <div class="breakdown-row">
+            <span>PC Bullion Additional Markup</span>
+            <span class="tabular" id="bd-markup">+ ₹500</span>
+          </div>
+          <div class="breakdown-row total">
+            <span>Final PC Bullion 24K Price</span>
+            <span class="tabular" id="bd-final">—</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2 class="panel-title">Synchronization Status</h2>
+          <div class="kv-list">
+            <div class="kv-item">
+              <span class="kv-key">Exclusive Source</span>
+              <span class="kv-val">kdbullion.in</span>
+            </div>
+            <div class="kv-item">
+              <span class="kv-key">Last Successful Sync</span>
+              <span class="kv-val tabular" id="sync-last-ok">Never</span>
+            </div>
+            <div class="kv-item">
+              <span class="kv-key">Last Check Attempt</span>
+              <span class="kv-val tabular" id="sync-last-attempt">—</span>
+            </div>
+            <div class="kv-item">
+              <span class="kv-key">Target Interval</span>
+              <span class="kv-val tabular" id="sync-interval">8s</span>
+            </div>
+            <div class="kv-item">
+              <span class="kv-key">Live Stream (SSE)</span>
+              <span class="kv-val" id="sse-state">Connecting…</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" aria-label="Price History">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;">
+          <h2 class="panel-title" style="margin-bottom:0;">Recent Verified Price Changes</h2>
+          <span style="font-size:0.78rem;color:var(--text-dim);" id="history-count">0 records</span>
+        </div>
+        <div id="sparkline" class="sparkline-wrap" hidden></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Source 24K (Incl. GST)</th>
+                <th>Markup</th>
+                <th>PC Bullion / 10g</th>
+                <th>PC Bullion / 1g</th>
+                <th>Origin</th>
+              </tr>
+            </thead>
+            <tbody id="history-body">
+              <tr>
+                <td colspan="6" class="empty-state">No verified source price recorded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container site-footer">
+    <span>© 2026 PC BULLION (www.pcbullion.in). All rates derived exclusively from KDBullion.in.</span>
+    <span><a href="/admin">Admin Dashboard</a></span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
