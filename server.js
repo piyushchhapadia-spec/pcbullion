@@ -47,7 +47,7 @@ async function refresh() {
     state={status:'LIVE',sourceRate,markup:MARKUP_PER_10G,finalRate,lastSuccess:checkedAt,checkedAt,message:'Exact KDBULLION GST-inclusive product row verified.'};
     fs.writeFileSync(DATA_FILE,JSON.stringify(state,null,2));
   } catch(e) {
-    state={...state,status:state.lastSuccess?'STALE':'SOURCE_UNAVAILABLE',checkedAt,message:String(e.message||e)};
+    const cause=e && e.cause ? `; cause: ${e.cause.code||e.cause.name||'unknown'} ${e.cause.message||''}` : '';\n    state={...state,status:state.lastSuccess?'STALE':'SOURCE_UNAVAILABLE',checkedAt,message:`${e.name||'Error'}: ${e.message||e}${cause}`};
   }
 }
 function send(res,code,data,type='application/json; charset=utf-8') { res.writeHead(code,{'Content-Type':type,'Cache-Control':'no-store','Access-Control-Allow-Origin':'*'}); res.end(type.startsWith('application/json')?JSON.stringify(data):data); }
